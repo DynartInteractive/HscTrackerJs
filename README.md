@@ -130,6 +130,8 @@ The HSC format stores AdLib/OPL2 music with:
 - 51-byte order list (pattern sequence)
 - Up to 50 patterns (64 rows x 9 channels x 2 bytes each)
 
+Full format documentation: https://docs.dynart.net/docs/dos-game-engine/AUDIO/HSC
+
 ## INS Format
 
 The INS instrument format (Electronic Rats / Hannes Seifert):
