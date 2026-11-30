@@ -1,4 +1,4 @@
-import { DBOPL } from './dbopl.js';
+import { DBOPL } from './dbopl.js?v=1.2.0';
 
 class OPL2Wrapper {
   constructor(rate) {

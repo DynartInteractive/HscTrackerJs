@@ -959,7 +959,7 @@
 <input type="file" id="fileInput" accept=".hsc,.HSC">
 <input type="file" id="instrFileInput" accept=".ins,.INS">
 
-<script src="js/hsc-parser.js"></script>
+<script src="js/hsc-parser.js?v=1.2.0"></script>
 <script>
 (function() {
   'use strict';
@@ -1783,7 +1783,7 @@
       sampleRate: 48000
     });
 
-    await audioCtx.audioWorklet.addModule('js/audio-worklet.js', { type: 'module' });
+    await audioCtx.audioWorklet.addModule('js/audio-worklet.js?v=1.2.0', { type: 'module' });
     workletNode = new AudioWorkletNode(audioCtx, 'hsc-worklet-processor', {
       outputChannelCount: [2]
     });

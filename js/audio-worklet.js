@@ -1,5 +1,5 @@
-import { OPL2Wrapper } from './opl2-wrapper.js';
-import { HSCSeq } from './hsc-seq.js';
+import { OPL2Wrapper } from './opl2-wrapper.js?v=1.2.0';
+import { HSCSeq } from './hsc-seq.js?v=1.2.0';
 
 // ---- AudioWorkletProcessor ----
 
