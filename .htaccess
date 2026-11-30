@@ -1,0 +1,7 @@
+# Always revalidate index.html so new releases show up immediately.
+# Versioned assets (?v=x.y.z) keep the default caching.
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </Files>
+</IfModule>
