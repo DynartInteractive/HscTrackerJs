@@ -137,6 +137,38 @@
     display: flex;
   }
 
+  /* About tab */
+  .about {
+    padding: 16px;
+    max-width: 640px;
+    overflow-y: auto;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .about h3 {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--text-dim);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .about h3:first-child { margin-top: 0; }
+
+  .about p { margin-bottom: 8px; }
+
+  .about ul {
+    margin: 0 0 8px 18px;
+  }
+
+  .about a { color: var(--accent); text-decoration: none; }
+  .about a:hover { text-decoration: underline; }
+
+  .about .about-version { color: var(--text-dim); }
+
   /* Instrument editor */
   .instr-editor {
     display: flex;
@@ -663,6 +695,7 @@
   <div class="tab active" data-tab="tracker">Tracker</div>
   <div class="tab" data-tab="instruments">Instruments</div>
   <div class="tab" data-tab="settings">Settings</div>
+  <div class="tab" data-tab="about">About</div>
 </div>
 
 <!-- Tracker tab -->
@@ -882,6 +915,42 @@
       </select>
     </label>
     <div id="midiStatus" style="font-size:11px; color:var(--text-dim); margin-top:4px;"></div>
+  </div>
+</div>
+
+<!-- About tab -->
+<div class="tab-content" id="tabAbout">
+  <div class="about">
+    <h3>About</h3>
+    <p>
+      <strong>HSC Tracker JS</strong> <span class="about-version">v1.2.0</span>
+    </p>
+    <p>
+      A browser-based tracker and player for HSC (AdLib Composer / HSC Tracker) music files.
+      Emulates a Yamaha YM3812 (OPL2) synthesizer in JavaScript using DBOPL and the Web Audio API.
+    </p>
+    <p>
+      Load, edit and save HSC songs and INS instruments, enter notes with the computer
+      keyboard or a MIDI keyboard, and hear them through a tick-accurate sequencer running
+      at 18.2 Hz. Vanilla JavaScript, no frameworks, no build tools, no dependencies.
+    </p>
+
+    <h3>Links</h3>
+    <ul>
+      <li>Source code: <a href="https://github.com/DynartInteractive/HscTrackerJs" target="_blank" rel="noopener">github.com/DynartInteractive/HscTrackerJs</a></li>
+      <li>HSC format documentation: <a href="https://docs.dynart.net/docs/dos-game-engine/AUDIO/HSC" target="_blank" rel="noopener">docs.dynart.net/docs/dos-game-engine/AUDIO/HSC</a></li>
+    </ul>
+
+    <h3>Credits</h3>
+    <p>
+      Music are from the original
+      <a href="https://www.pouet.net/prod.php?which=64313" target="_blank" rel="noopener">HSC Tracker</a>
+    </p>
+    <p>OPL2 emulation uses DBOPL, a JavaScript port of the DOSBox OPL emulator.</p>
+    <ul>
+      <li><a href="https://sourceforge.net/p/dosbox/code-0/HEAD/tree/dosbox/trunk/src/hardware/dbopl.cpp" target="_blank" rel="noopener">Original DBOPL (C++)</a> - DOSBox Team</li>
+      <li><a href="https://github.com/tomsoftware/DBOPL" target="_blank" rel="noopener">TypeScript port</a> - Thomas Zeugner</li>
+    </ul>
   </div>
 </div>
 
@@ -1138,6 +1207,7 @@
   const tabTracker = document.getElementById('tabTracker');
   const tabInstruments = document.getElementById('tabInstruments');
   const tabSettings = document.getElementById('tabSettings');
+  const tabAbout = document.getElementById('tabAbout');
   const patternContainer = document.getElementById('patternContainer');
   const patternHeader = document.getElementById('patternHeader');
   const patternRows = document.getElementById('patternRows');
@@ -1165,7 +1235,7 @@
 
   // ---- Tab switching ----
   const tabs = document.querySelectorAll('.tab');
-  const tabContents = { tracker: tabTracker, instruments: tabInstruments, settings: tabSettings };
+  const tabContents = { tracker: tabTracker, instruments: tabInstruments, settings: tabSettings, about: tabAbout };
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
